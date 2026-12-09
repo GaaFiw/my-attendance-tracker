@@ -24,7 +24,7 @@ label{display:block;font-size:13px;font-weight:600;color:#654957;margin:11px 0 5
 .days{display:flex;flex-wrap:wrap;gap:6px}.day{display:flex;align-items:center;gap:5px;background:#fff6f9;border:1px solid #efd9e2;padding:7px 9px;border-radius:8px;font-size:12px}.day input{width:auto;margin:0;accent-color:var(--deep)}
 button{border:1px solid transparent;border-radius:8px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 11px #75465a14}button:focus-visible{outline:3px solid #eab3c9;outline-offset:2px}button:disabled{opacity:.58;cursor:not-allowed}.primary{background:var(--pink);color:#fff;width:100%;margin-top:14px}.primary:hover:not(:disabled){background:#bf527f}.secondary{background:#fff2f6;color:#914766;border-color:#efcfdd}.secondary:hover:not(:disabled){background:#fbe5ee;border-color:#e4b7ca}.danger{background:#fff1f2;color:#b74760;border-color:#f0d0d5}.danger:hover:not(:disabled){background:#ffe5e9}.small{font-size:12px;padding:7px 9px}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.toolbar button{flex:1}
-#clearSync{flex:0 0 auto!important;white-space:nowrap}
+#signOut{flex:0 0 auto!important;white-space:nowrap}
 .list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.list-head h2{margin:0}.subjects{display:grid;gap:12px}.subject{padding:16px;border-left:3px solid #e8b3c8}.subject-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.subject h3{font-family:"Mali","Noto Sans Thai",sans-serif;font-size:16px;line-height:1.45;margin:0 0 5px;color:#49343f}.meta{font-size:12px;color:var(--muted);line-height:1.75}.status{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:6px 9px;white-space:nowrap}.ok{background:#e9f5ee;color:var(--green)}.warn{background:#fff4df;color:var(--amber)}.risk{background:#fff0f1;color:var(--red)}
 .progress{height:7px;background:#f4e5eb;border-radius:99px;overflow:hidden;margin:12px 0 8px}.bar{height:100%;background:#dc8eae;border-radius:99px;transition:width .25s ease}.bar.warn{background:#e2b457}.bar.risk{background:#d66b7d}
 .subject-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.count{font-size:12px;font-weight:600;color:#765361}.actions{display:flex;gap:6px;flex-wrap:wrap}.absences{margin-top:11px;padding-top:9px;border-top:1px solid #f1e4e9}.absence-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:12px;color:#654957}
@@ -41,13 +41,14 @@ footer{text-align:center;color:#806d77;font-size:11px;padding:17px}
 <header><div class="wrap top"><div><h1>My Attendance ♡</h1><p>บันทึกการเข้าเรียนของคุณได้ทุกที่ ทุกอุปกรณ์</p></div><span class="pill">PERSONAL STUDY TRACKER</span></div></header>
 <main>
 <section id="authSection" class="authbox">
- <h2>เชื่อมต่อข้อมูลของฉัน</h2><p class="meta">ไม่ต้องสมัครบัญชีผู้ใช้ ใช้รหัสซิงก์เดียวกันบนอุปกรณ์ของคุณ</p>
- <form id="syncForm"><label for="syncKey">รหัสซิงก์</label><input id="syncKey" type="password" inputmode="numeric" pattern="[0-9]{6,}" minlength="6" autocomplete="current-password" placeholder="ตัวเลขอย่างน้อย 6 หลัก" required>
- <button class="primary" type="submit" id="connectSync">เชื่อมต่อข้อมูล</button></form>
- <p id="authMessage" class="statusline" role="status" aria-live="polite"></p><p class="note">ใส่รหัสเดียวกันในแต่ละอุปกรณ์ ระบบจะจำรหัสไว้เฉพาะในอุปกรณ์นี้ อย่าแชร์รหัสกับผู้อื่น</p>
+ <h2>เข้าสู่ระบบของฉัน</h2><p class="meta">ใช้บัญชีเดียวกันเพื่อเปิดข้อมูลจากมือถือหรือคอมพิวเตอร์</p>
+ <form id="authForm"><label for="email">อีเมล</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+ <label for="password">รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+ <div class="row" style="margin-top:13px"><button id="signIn" class="primary" style="margin:0">เข้าสู่ระบบ</button><button id="signUp" class="secondary" type="button">สมัครบัญชี</button></div></form>
+ <p id="authMessage" class="statusline" role="status" aria-live="polite"></p><p class="note">ข้อมูลจะซิงก์ผ่านบัญชีของคุณ อย่าใช้รหัสผ่านเดียวกับบัญชีสำคัญอื่น</p>
 </section>
 <section id="appSection" class="hidden">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="statusline" id="accountLabel">ซิงก์ข้อมูลออนไลน์แล้ว</span><button class="secondary small" id="clearSync" style="flex:0">ลบรหัสจากอุปกรณ์นี้</button></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="statusline" id="accountLabel"></span><button class="secondary small" id="signOut" style="flex:0">ออกจากระบบ</button></div>
  <div class="stats"><div class="stat"><strong id="totalSubjects">0</strong><span>รายวิชาทั้งหมด</span></div><div class="stat"><strong id="totalAbsences">0</strong><span>ขาดเรียนรวม (ครั้ง)</span></div><div class="stat"><strong id="riskSubjects">0</strong><span>วิชาที่ต้องระวัง</span></div></div>
  <div class="layout">
   <section class="panel"><h2 id="formTitle">เพิ่มรายวิชาใหม่</h2><form id="subjectForm"><input type="hidden" id="subjectId">
@@ -66,25 +67,28 @@ footer{text-align:center;color:#806d77;font-size:11px;padding:17px}
 </section>
 </main><footer>My Attendance Tracker · ข้อมูลส่วนตัวของคุณ</footer>
 <div class="modalback" id="absenceModal"><div class="modal"><h2>บันทึกวันที่ขาดเรียน</h2><p id="absenceFor" class="meta"></p><label for="absenceDate">วันที่ขาดเรียน</label><input type="date" id="absenceDate"><div class="modal-actions"><button class="secondary" id="closeModal">ยกเลิก</button><button class="primary" id="saveAbsence" style="margin:0">บันทึกวันที่</button></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>
 const cfg=window.ATTENDANCE_CONFIG||{};
-const ready=!!(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_URL.includes('YOUR_')&&!cfg.SUPABASE_ANON_KEY.includes('YOUR_'));
-const client=ready?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
-let subjects=[],activeSubject=null,syncKey=localStorage.getItem('attendance_sync_key')||'';
+const ready=!!(cfg.FIREBASE_API_KEY&&cfg.FIREBASE_AUTH_DOMAIN&&cfg.FIREBASE_PROJECT_ID&&cfg.FIREBASE_APP_ID&&!Object.values(cfg).some(v=>String(v).includes('YOUR_')));
+if(ready)firebase.initializeApp({apiKey:cfg.FIREBASE_API_KEY,authDomain:cfg.FIREBASE_AUTH_DOMAIN,projectId:cfg.FIREBASE_PROJECT_ID,appId:cfg.FIREBASE_APP_ID});
+const auth=ready?firebase.auth():null,db=ready?firebase.firestore():null;
+let subjects=[],activeSubject=null,user=null;
 const $=id=>document.getElementById(id);
 function message(t,bad=false){$('authMessage').textContent=t;$('authMessage').className='statusline '+(bad?'bad':'good')}
 function showAuth(){ $('authSection').classList.remove('hidden');$('appSection').classList.add('hidden')}
-function showApp(){ $('authSection').classList.add('hidden');$('appSection').classList.remove('hidden')}
+function showApp(){ $('authSection').classList.add('hidden');$('appSection').classList.remove('hidden');$('accountLabel').textContent=user.email||'เข้าสู่ระบบแล้ว'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(d){if(!d)return '';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
 function status(s){let n=s.absences.length;return n>=3?['ครบโควตา 3 ครั้ง','risk']:n===2?['ระวัง: เหลืออีก 1 ครั้ง','warn']:['ปกติ','ok']}
-async function syncApi(action,payload={}){let {data,error}=await client.rpc('attendance_api',{p_key:syncKey,p_action:action,p_payload:payload});if(error)throw error;if(data?.error){let syncError=new Error(data.error);syncError.code=data.error;syncError.retryAfterSeconds=data.retry_after_seconds;throw syncError}return data}
-function syncErrorText(error){if(error.code==='INVALID_SYNC_KEY')return 'รหัสซิงก์ไม่ถูกต้อง';if(error.code==='SYNC_KEY_NOT_SET')return 'ยังไม่ได้ตั้งรหัสซิงก์ใน Supabase ตามคู่มือ SETUP.md';if(error.code==='SYNC_KEY_LOCKED')return `ใส่รหัสผิดหลายครั้ง โปรดลองใหม่ใน ${Math.ceil((error.retryAfterSeconds||300)/60)} นาที`;return 'เชื่อมต่อไม่ได้: '+error.message}
+function subjectsRef(){return db.collection('users').doc(user.uid).collection('subjects')}
+function authErrorText(error){const messages={'auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบบัญชีนี้','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้มีบัญชีแล้ว','auth/weak-password':'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร','auth/operation-not-allowed':'กรุณาเปิด Email/Password ใน Firebase Authentication','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้'};return messages[error.code]||error.message}
 async function loadData(){
- const rows=await syncApi('list');
- subjects=(rows||[]).map(r=>({...r,limit:3,days:r.days||[],absences:r.absences||[]}));
+ const snapshot=await subjectsRef().orderBy('createdAt','asc').get();
+ subjects=snapshot.docs.map(doc=>{const data=doc.data();return {...data,id:doc.id,limit:3,days:data.days||[],absences:data.absences||[]}});
  render();
 }
 function render(){
@@ -93,24 +97,25 @@ function render(){
  $('subjectsList').innerHTML=subjects.map(s=>{let [label,cls]=status(s),pct=Math.min(100,s.absences.length/s.limit*100),days=s.days.length?s.days.join(' • '):'ยังไม่ได้ระบุวันเรียน';
  return `<article class="subject"><div class="subject-top"><div><h3>${esc(s.name)}</h3><div class="meta">${s.code?'รหัสวิชา '+esc(s.code)+'<br>':''}${esc(days)}</div></div><span class="status ${cls}">${label}</span></div><div class="progress"><div class="bar ${cls}" style="width:${pct}%"></div></div><div class="subject-foot"><span class="count">ขาด ${s.absences.length} / 3 ครั้ง</span><div class="actions"><button class="secondary small" ${s.absences.length>=3?'disabled':''} onclick="openAbsence('${s.id}')">${s.absences.length>=3?'ครบโควตาแล้ว':'＋ บันทึกขาด'}</button><button class="secondary small" onclick="editSubject('${s.id}')">แก้ไข</button><button class="danger small" onclick="deleteSubject('${s.id}')">ลบ</button></div></div>${s.absences.length?`<div class="absences"><div class="meta">ประวัติวันที่ขาดเรียน</div>${s.absences.slice().sort((a,b)=>b.localeCompare(a)).map(d=>`<div class="absence-row"><span>${fmt(d)}</span><button class="danger" onclick="removeAbsence('${s.id}','${d}')">ลบ</button></div>`).join('')}</div>`:''}</article>`}).join('');
 }
- $('syncForm').onsubmit=async e=>{e.preventDefault();if(!client)return message('ก่อนใช้งานจริง กรุณาตั้งค่า Supabase ตามคู่มือ SETUP.md',true);let key=$('syncKey').value.trim();if(!/^\d{6,}$/.test(key))return message('รหัสซิงก์ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',true);let button=$('connectSync');button.disabled=true;syncKey=key;try{await loadData();localStorage.setItem('attendance_sync_key',syncKey);showApp()}catch(error){syncKey='';message(syncErrorText(error),true)}finally{button.disabled=false}};
-$('clearSync').onclick=()=>{localStorage.removeItem('attendance_sync_key');syncKey='';subjects=[];$('syncKey').value='';showAuth();message('ลบรหัสซิงก์จากอุปกรณ์นี้แล้ว')};
-async function startApp(){try{await loadData();showApp()}catch(error){showAuth();throw error}}
-if(!ready){message('ก่อนใช้งานจริง กรุณาตั้งค่า Supabase ตามคู่มือ SETUP.md',true)}else if(syncKey){startApp().catch(error=>{if(error.code==='INVALID_SYNC_KEY'){syncKey='';localStorage.removeItem('attendance_sync_key')}message(syncErrorText(error),true)})}
-$('subjectForm').onsubmit=async e=>{e.preventDefault();try{let id=$('subjectId').value,payload={name:$('subjectName').value.trim(),code:$('subjectCode').value.trim(),days:[...document.querySelectorAll('#days input:checked')].map(x=>x.value),limit_count:3};
- if(id)await syncApi('update_subject',{...payload,id});else await syncApi('create_subject',payload);resetForm();await loadData()}catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}};
+async function signIn(){if(!ready)return message('กรุณาตั้งค่า Firebase ตามคู่มือ SETUP.md',true);try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(error){message(authErrorText(error),true)}}
+$('authForm').onsubmit=async e=>{e.preventDefault();await signIn()};
+$('signUp').onclick=async()=>{if(!ready)return message('กรุณาตั้งค่า Firebase ตามคู่มือ SETUP.md',true);if(!$('authForm').reportValidity())return;try{await auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(error){message(authErrorText(error),true)}};
+$('signOut').onclick=async()=>{await auth.signOut();subjects=[];resetForm()};
+if(!ready){message('ก่อนใช้งาน กรุณาตั้งค่า Firebase ตามคู่มือ SETUP.md',true)}else auth.onAuthStateChanged(async currentUser=>{user=currentUser;if(user){showApp();try{await loadData()}catch(error){alert('โหลดข้อมูลไม่สำเร็จ: '+error.message)}}else{subjects=[];showAuth()}});
+$('subjectForm').onsubmit=async e=>{e.preventDefault();try{let id=$('subjectId').value,payload={name:$('subjectName').value.trim(),code:$('subjectCode').value.trim(),days:[...document.querySelectorAll('#days input:checked')].map(x=>x.value),limit:3,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(id)await subjectsRef().doc(id).update(payload);else await subjectsRef().add({...payload,absences:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()});resetForm();await loadData()}catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}};
 function resetForm(){$('subjectForm').reset();$('subjectId').value='';$('formTitle').textContent='เพิ่มรายวิชาใหม่';$('saveSubject').textContent='＋ เพิ่มรายวิชา';$('cancelEdit').classList.add('hidden')}
 window.editSubject=id=>{let s=subjects.find(x=>x.id===id);$('subjectId').value=id;$('subjectName').value=s.name;$('subjectCode').value=s.code||'';document.querySelectorAll('#days input').forEach(x=>x.checked=s.days.includes(x.value));$('formTitle').textContent='แก้ไขรายวิชา';$('saveSubject').textContent='บันทึกการแก้ไข';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
 $('cancelEdit').onclick=resetForm;
-window.deleteSubject=async id=>{let s=subjects.find(x=>x.id===id);if(confirm(`ลบรายวิชา "${s.name}" และประวัติทั้งหมดหรือไม่?`)){try{await syncApi('delete_subject',{id});await loadData()}catch(e){alert(e.message)}}};
+window.deleteSubject=async id=>{let s=subjects.find(x=>x.id===id);if(confirm(`ลบรายวิชา "${s.name}" และประวัติทั้งหมดหรือไม่?`)){try{await subjectsRef().doc(id).delete();await loadData()}catch(e){alert(e.message)}}};
 window.openAbsence=id=>{let s=subjects.find(x=>x.id===id);if(!s||s.absences.length>=3){alert('วิชานี้บันทึกการขาดครบ 3 ครั้งแล้ว');return}activeSubject=id;$('absenceFor').textContent=s.name;$('absenceDate').value=new Date().toLocaleDateString('en-CA');$('absenceModal').style.display='flex'};
 function closeModal(){$('absenceModal').style.display='none';activeSubject=null}
 $('closeModal').onclick=closeModal;$('absenceModal').onclick=e=>{if(e.target===$('absenceModal'))closeModal()};
- $('saveAbsence').onclick=async()=>{let date=$('absenceDate').value;if(!date||!activeSubject)return;let s=subjects.find(x=>x.id===activeSubject);if(!s||s.absences.length>=3){closeModal();alert('วิชานี้บันทึกการขาดครบ 3 ครั้งแล้ว');return}let button=$('saveAbsence');button.disabled=true;try{await syncApi('add_absence',{subject_id:activeSubject,absence_date:date});closeModal();await loadData()}catch(e){alert(e.code==='23505'?'วันที่นี้ถูกบันทึกไว้แล้ว':e.message.includes('ABSENCE_LIMIT_REACHED')?'บันทึกไม่ได้ เพราะวิชานี้ครบ 3 ครั้งแล้ว':e.message)}finally{button.disabled=false}};
-window.removeAbsence=async(id,date)=>{let s=subjects.find(x=>x.id===id);if(confirm('ลบวันที่ '+fmt(date)+' หรือไม่?')){try{await syncApi('remove_absence',{subject_id:id,absence_date:date});await loadData()}catch(e){alert(e.message)}}};
+ $('saveAbsence').onclick=async()=>{let date=$('absenceDate').value;if(!date||!activeSubject)return;let s=subjects.find(x=>x.id===activeSubject);if(!s||s.absences.length>=3){closeModal();alert('วิชานี้บันทึกการขาดครบ 3 ครั้งแล้ว');return}let button=$('saveAbsence');button.disabled=true;try{let ref=subjectsRef().doc(activeSubject);await db.runTransaction(async transaction=>{let snapshot=await transaction.get(ref);if(!snapshot.exists)throw new Error('ไม่พบรายวิชานี้');let absences=snapshot.data().absences||[];if(absences.includes(date))throw new Error('วันที่นี้ถูกบันทึกไว้แล้ว');if(absences.length>=3)throw new Error('วิชานี้ครบ 3 ครั้งแล้ว');transaction.update(ref,{absences:[...absences,date],updatedAt:firebase.firestore.FieldValue.serverTimestamp()})});closeModal();await loadData()}catch(e){alert(e.message.includes('already-exists')?'วันที่นี้ถูกบันทึกไว้แล้ว':e.message)}finally{button.disabled=false}};
+window.removeAbsence=async(id,date)=>{if(confirm('ลบวันที่ '+fmt(date)+' หรือไม่?')){try{await subjectsRef().doc(id).update({absences:firebase.firestore.FieldValue.arrayRemove(date),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadData()}catch(e){alert(e.message)}}};
 $('exportBackup').onclick=()=>{let blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),subjects},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-attendance-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBackup').onclick=()=>$('backupFile').click();
-$('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.subjects))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');if(obj.subjects.some(s=>(s.absences||[]).length>3))throw Error('แต่ละวิชาต้องมีประวัติขาดเรียนไม่เกิน 3 ครั้ง');if(!confirm('นำเข้าข้อมูล '+obj.subjects.length+' วิชา? ระบบจะเพิ่มข้อมูลและไม่ลบข้อมูลเดิม'))return;for(let s of obj.subjects){let row=await syncApi('create_subject',{name:s.name,code:s.code||'',days:s.days||[],limit_count:3});for(let d of (s.absences||[]))await syncApi('add_absence',{subject_id:row.id,absence_date:d})}await loadData();alert('นำเข้าข้อมูลสำเร็จ')}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}finally{e.target.value=''}};
+$('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.subjects))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');if(obj.subjects.some(s=>(s.absences||[]).length>3))throw Error('แต่ละวิชาต้องมีประวัติขาดเรียนไม่เกิน 3 ครั้ง');if(!confirm('นำเข้าข้อมูล '+obj.subjects.length+' วิชา? ระบบจะเพิ่มข้อมูลและไม่ลบข้อมูลเดิม'))return;for(let s of obj.subjects){await subjectsRef().add({name:s.name,code:s.code||'',days:s.days||[],limit:3,absences:s.absences||[],createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}await loadData();alert('นำเข้าข้อมูลสำเร็จ')}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}finally{e.target.value=''}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>

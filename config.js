@@ -1,6 +1,7 @@
-// ใส่ค่าจาก Supabase Dashboard > Project Settings > API
-// ใช้ Project URL และ anon/public key เท่านั้น ห้ามใส่ service_role key ในเว็บไซต์
+// ใส่ค่าจาก Firebase Console > Project settings > Your apps
 window.ATTENDANCE_CONFIG = {
-  SUPABASE_URL: "YOUR_SUPABASE_PROJECT_URL",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+  FIREBASE_API_KEY: "YOUR_FIREBASE_API_KEY",
+  FIREBASE_AUTH_DOMAIN: "YOUR_FIREBASE_PROJECT_ID.firebaseapp.com",
+  FIREBASE_PROJECT_ID: "YOUR_FIREBASE_PROJECT_ID",
+  FIREBASE_APP_ID: "YOUR_FIREBASE_APP_ID"
 };

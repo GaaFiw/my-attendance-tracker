@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validSubject(data) {
+      return data.keys().hasAll([
+          'name', 'code', 'days', 'limit', 'absences', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'code', 'days', 'limit', 'absences', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 80
+        && data.code is string
+        && data.code.size() <= 30
+        && data.days is list
+        && data.days.size() <= 7
+        && data.limit == 3
+        && data.absences is list
+        && data.absences.size() <= 3
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/subjects/{subjectId} {
+      allow read: if owns(userId);
+      allow create: if owns(userId) && validSubject(request.resource.data);
+      allow update: if owns(userId)
+        && validSubject(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if owns(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
