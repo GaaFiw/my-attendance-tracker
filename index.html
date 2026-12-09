@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6cbdc">
+<meta name="description" content="My Attendance Tracker - บันทึกและติดตามการเข้าเรียนส่วนตัว">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>My Attendance Tracker</title>
+<style>
+:root{--pink:#d56596;--deep:#984565;--pale:#fff0f5;--ink:#402d38;--muted:#806d77;--line:#ecd8e1;--green:#367a60;--amber:#936219;--red:#b74760;--mint:#eaf5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Sans Thai",sans-serif;background:radial-gradient(circle at 1px 1px,#b65d8010 1px,transparent 0) 0 0/24px 24px,linear-gradient(135deg,#fff9fb 0%,#fff3f7 58%,#f3faf6 100%)}
+header{padding:22px 18px 19px;background:linear-gradient(110deg,#f6d5e2 0%,#fcecf2 68%,#eff7f1 100%);border-bottom:1px solid #ebd2dd}
+.wrap{max-width:1080px;margin:auto}header .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:66px}
+h1,h2,.stat strong{font-family:"Mali","Noto Sans Thai",sans-serif;letter-spacing:0}h1{font-size:32px;line-height:1.25;margin:0;color:#944565}header p{margin:6px 0 0;color:#795a69;font-size:14px}
+main{max-width:1080px;margin:25px auto;padding:0 16px 48px}.pill{display:inline-flex;align-items:center;background:#fffafd;border:1px solid #ebcbd8;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:600;color:#914766}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel,.subject,.authbox{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #75465a0c}.stat{padding:15px 17px;border-top:3px solid #e8a9c1}.stat:nth-child(2){border-top-color:#93c4a8}.stat:nth-child(3){border-top-color:#ecc477}.stat strong{display:block;font-size:27px;line-height:1.25;color:#984565}.stat span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.5fr);gap:16px;align-items:start}.panel{padding:19px}.panel h2,.list-head h2{font-size:19px;line-height:1.35;margin:0 0 14px;color:#914766}
+label{display:block;font-size:13px;font-weight:600;color:#654957;margin:11px 0 5px}input,select{width:100%;padding:11px 12px;border:1px solid #e7d2dc;border-radius:8px;background:#fffdfd;color:var(--ink);font:inherit;outline:none;transition:border-color .16s,box-shadow .16s}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f7dce7}
+.days{display:flex;flex-wrap:wrap;gap:6px}.day{display:flex;align-items:center;gap:5px;background:#fff6f9;border:1px solid #efd9e2;padding:7px 9px;border-radius:8px;font-size:12px}.day input{width:auto;margin:0;accent-color:var(--deep)}
+button{border:1px solid transparent;border-radius:8px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 11px #75465a14}button:focus-visible{outline:3px solid #eab3c9;outline-offset:2px}button:disabled{opacity:.58;cursor:not-allowed}.primary{background:var(--pink);color:#fff;width:100%;margin-top:14px}.primary:hover:not(:disabled){background:#bf527f}.secondary{background:#fff2f6;color:#914766;border-color:#efcfdd}.secondary:hover:not(:disabled){background:#fbe5ee;border-color:#e4b7ca}.danger{background:#fff1f2;color:#b74760;border-color:#f0d0d5}.danger:hover:not(:disabled){background:#ffe5e9}.small{font-size:12px;padding:7px 9px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.toolbar button{flex:1}
+#clearSync{flex:0 0 auto!important;white-space:nowrap}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.list-head h2{margin:0}.subjects{display:grid;gap:12px}.subject{padding:16px;border-left:3px solid #e8b3c8}.subject-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.subject h3{font-family:"Mali","Noto Sans Thai",sans-serif;font-size:16px;line-height:1.45;margin:0 0 5px;color:#49343f}.meta{font-size:12px;color:var(--muted);line-height:1.75}.status{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:6px 9px;white-space:nowrap}.ok{background:#e9f5ee;color:var(--green)}.warn{background:#fff4df;color:var(--amber)}.risk{background:#fff0f1;color:var(--red)}
+.progress{height:7px;background:#f4e5eb;border-radius:99px;overflow:hidden;margin:12px 0 8px}.bar{height:100%;background:#dc8eae;border-radius:99px;transition:width .25s ease}.bar.warn{background:#e2b457}.bar.risk{background:#d66b7d}
+.subject-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.count{font-size:12px;font-weight:600;color:#765361}.actions{display:flex;gap:6px;flex-wrap:wrap}.absences{margin-top:11px;padding-top:9px;border-top:1px solid #f1e4e9}.absence-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:12px;color:#654957}
+.empty{text-align:center;color:#806d77;padding:28px 12px;background:#fff;border:1px dashed #dfbdcb;border-radius:8px;line-height:1.8}.note{font-size:11px;color:#806d77;line-height:1.7;margin:12px 2px}
+.authbox{position:relative;max-width:500px;margin:34px auto 0;padding:24px;border-top:4px solid #d978a0}.authbox h2{font-family:"Mali","Noto Sans Thai",sans-serif;font-size:23px;color:#914766;margin:0 0 7px}.hidden{display:none!important}.statusline{font-size:12px;color:#684f5c}.good{color:var(--green)}.bad{color:var(--red)}
+.modalback{display:none;position:fixed;inset:0;background:#38202d77;z-index:5;align-items:center;justify-content:center;padding:16px}.modal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:21px;width:min(420px,100%);box-shadow:0 18px 50px #39222f30}.modal h2{font-family:"Mali","Noto Sans Thai",sans-serif;margin:0 0 9px;color:#914766;font-size:20px}.modal-actions{display:flex;gap:9px;margin-top:15px}.modal-actions button{flex:1}
+footer{text-align:center;color:#806d77;font-size:11px;padding:17px}
+@media(max-width:720px){header{padding:18px 16px 16px}.wrap{width:100%}header .top{min-height:58px}h1{font-size:28px}header p{font-size:13px}main{margin:18px auto;padding:0 13px 36px}.layout{grid-template-columns:1fr;gap:13px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.stat span{font-size:11px}.panel{padding:16px}.authbox{margin-top:23px;padding:20px}}
+@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.subject{padding:13px}.subject-top{gap:6px}.actions{width:100%}.actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><h1>My Attendance ♡</h1><p>บันทึกการเข้าเรียนของคุณได้ทุกที่ ทุกอุปกรณ์</p></div><span class="pill">PERSONAL STUDY TRACKER</span></div></header>
+<main>
+<section id="authSection" class="authbox">
+ <h2>เชื่อมต่อข้อมูลของฉัน</h2><p class="meta">ไม่ต้องสมัครบัญชีผู้ใช้ ใช้รหัสซิงก์เดียวกันบนอุปกรณ์ของคุณ</p>
+ <form id="syncForm"><label for="syncKey">รหัสซิงก์</label><input id="syncKey" type="password" inputmode="numeric" pattern="[0-9]{6,}" minlength="6" autocomplete="current-password" placeholder="ตัวเลขอย่างน้อย 6 หลัก" required>
+ <button class="primary" type="submit" id="connectSync">เชื่อมต่อข้อมูล</button></form>
+ <p id="authMessage" class="statusline" role="status" aria-live="polite"></p><p class="note">ใส่รหัสเดียวกันในแต่ละอุปกรณ์ ระบบจะจำรหัสไว้เฉพาะในอุปกรณ์นี้ อย่าแชร์รหัสกับผู้อื่น</p>
+</section>
+<section id="appSection" class="hidden">
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="statusline" id="accountLabel">ซิงก์ข้อมูลออนไลน์แล้ว</span><button class="secondary small" id="clearSync" style="flex:0">ลบรหัสจากอุปกรณ์นี้</button></div>
+ <div class="stats"><div class="stat"><strong id="totalSubjects">0</strong><span>รายวิชาทั้งหมด</span></div><div class="stat"><strong id="totalAbsences">0</strong><span>ขาดเรียนรวม (ครั้ง)</span></div><div class="stat"><strong id="riskSubjects">0</strong><span>วิชาที่ต้องระวัง</span></div></div>
+ <div class="layout">
+  <section class="panel"><h2 id="formTitle">เพิ่มรายวิชาใหม่</h2><form id="subjectForm"><input type="hidden" id="subjectId">
+   <label for="subjectName">ชื่อรายวิชา</label><input id="subjectName" required maxlength="80" placeholder="เช่น Computer Programming">
+   <label for="subjectCode">รหัสวิชา (ถ้ามี)</label><input id="subjectCode" maxlength="30" placeholder="เช่น 060xxxxx">
+   <label>วันเรียนประจำ</label><div class="days" id="days">
+   <label class="day"><input type="checkbox" value="จันทร์">จ.</label><label class="day"><input type="checkbox" value="อังคาร">อ.</label><label class="day"><input type="checkbox" value="พุธ">พ.</label><label class="day"><input type="checkbox" value="พฤหัสบดี">พฤ.</label><label class="day"><input type="checkbox" value="ศุกร์">ศ.</label><label class="day"><input type="checkbox" value="เสาร์">ส.</label><label class="day"><input type="checkbox" value="อาทิตย์">อา.</label></div>
+    <p class="note">ขาดได้สูงสุด 3 ครั้งต่อวิชา ระบบจะแจ้งเตือนเมื่อขาด 2 ครั้ง และไม่อนุญาตให้บันทึกครั้งที่ 4</p>
+   <button class="primary" type="submit" id="saveSubject">＋ เพิ่มรายวิชา</button><button class="secondary hidden" type="button" id="cancelEdit" style="width:100%;margin-top:7px">ยกเลิก</button>
+  </form><p class="note">บันทึกและซิงก์ผ่านฐานข้อมูลออนไลน์</p></section>
+  <section><div class="toolbar"><button class="secondary small" id="exportBackup">ดาวน์โหลดข้อมูลสำรอง</button><button class="secondary small" id="importBackup">นำเข้าข้อมูลสำรอง</button><input id="backupFile" type="file" accept="application/json" class="hidden"></div>
+   <div class="list-head"><h2>รายวิชาของฉัน</h2><span class="pill" id="subjectCount">0 วิชา</span></div><div class="subjects" id="subjectsList"></div>
+    <p class="note">คำเตือนนี้อ้างอิงโควตาขาด 3 ครั้งของระบบ โปรดตรวจสอบระเบียบการเข้าเรียนและสิทธิ์สอบกับอาจารย์ประจำวิชา</p>
+  </section>
+ </div>
+</section>
+</main><footer>My Attendance Tracker · ข้อมูลส่วนตัวของคุณ</footer>
+<div class="modalback" id="absenceModal"><div class="modal"><h2>บันทึกวันที่ขาดเรียน</h2><p id="absenceFor" class="meta"></p><label for="absenceDate">วันที่ขาดเรียน</label><input type="date" id="absenceDate"><div class="modal-actions"><button class="secondary" id="closeModal">ยกเลิก</button><button class="primary" id="saveAbsence" style="margin:0">บันทึกวันที่</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const cfg=window.ATTENDANCE_CONFIG||{};
+const ready=!!(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_URL.includes('YOUR_')&&!cfg.SUPABASE_ANON_KEY.includes('YOUR_'));
+const client=ready?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
+let subjects=[],activeSubject=null,syncKey=localStorage.getItem('attendance_sync_key')||'';
+const $=id=>document.getElementById(id);
+function message(t,bad=false){$('authMessage').textContent=t;$('authMessage').className='statusline '+(bad?'bad':'good')}
+function showAuth(){ $('authSection').classList.remove('hidden');$('appSection').classList.add('hidden')}
+function showApp(){ $('authSection').classList.add('hidden');$('appSection').classList.remove('hidden')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(d){if(!d)return '';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function status(s){let n=s.absences.length;return n>=3?['ครบโควตา 3 ครั้ง','risk']:n===2?['ระวัง: เหลืออีก 1 ครั้ง','warn']:['ปกติ','ok']}
+async function syncApi(action,payload={}){let {data,error}=await client.rpc('attendance_api',{p_key:syncKey,p_action:action,p_payload:payload});if(error)throw error;if(data?.error){let syncError=new Error(data.error);syncError.code=data.error;syncError.retryAfterSeconds=data.retry_after_seconds;throw syncError}return data}
+function syncErrorText(error){if(error.code==='INVALID_SYNC_KEY')return 'รหัสซิงก์ไม่ถูกต้อง';if(error.code==='SYNC_KEY_NOT_SET')return 'ยังไม่ได้ตั้งรหัสซิงก์ใน Supabase ตามคู่มือ SETUP.md';if(error.code==='SYNC_KEY_LOCKED')return `ใส่รหัสผิดหลายครั้ง โปรดลองใหม่ใน ${Math.ceil((error.retryAfterSeconds||300)/60)} นาที`;return 'เชื่อมต่อไม่ได้: '+error.message}
+async function loadData(){
+ const rows=await syncApi('list');
+ subjects=(rows||[]).map(r=>({...r,limit:3,days:r.days||[],absences:r.absences||[]}));
+ render();
+}
+function render(){
+ $('totalSubjects').textContent=subjects.length;$('totalAbsences').textContent=subjects.reduce((n,s)=>n+s.absences.length,0);$('riskSubjects').textContent=subjects.filter(s=>s.absences.length>=2).length;$('subjectCount').textContent=subjects.length+' วิชา';
+ if(!subjects.length){$('subjectsList').innerHTML='<div class="empty">ยังไม่มีรายวิชา<br>เพิ่มรายวิชาจากแบบฟอร์มได้เลย ♡</div>';return}
+ $('subjectsList').innerHTML=subjects.map(s=>{let [label,cls]=status(s),pct=Math.min(100,s.absences.length/s.limit*100),days=s.days.length?s.days.join(' • '):'ยังไม่ได้ระบุวันเรียน';
+ return `<article class="subject"><div class="subject-top"><div><h3>${esc(s.name)}</h3><div class="meta">${s.code?'รหัสวิชา '+esc(s.code)+'<br>':''}${esc(days)}</div></div><span class="status ${cls}">${label}</span></div><div class="progress"><div class="bar ${cls}" style="width:${pct}%"></div></div><div class="subject-foot"><span class="count">ขาด ${s.absences.length} / 3 ครั้ง</span><div class="actions"><button class="secondary small" ${s.absences.length>=3?'disabled':''} onclick="openAbsence('${s.id}')">${s.absences.length>=3?'ครบโควตาแล้ว':'＋ บันทึกขาด'}</button><button class="secondary small" onclick="editSubject('${s.id}')">แก้ไข</button><button class="danger small" onclick="deleteSubject('${s.id}')">ลบ</button></div></div>${s.absences.length?`<div class="absences"><div class="meta">ประวัติวันที่ขาดเรียน</div>${s.absences.slice().sort((a,b)=>b.localeCompare(a)).map(d=>`<div class="absence-row"><span>${fmt(d)}</span><button class="danger" onclick="removeAbsence('${s.id}','${d}')">ลบ</button></div>`).join('')}</div>`:''}</article>`}).join('');
+}
+ $('syncForm').onsubmit=async e=>{e.preventDefault();if(!client)return message('ก่อนใช้งานจริง กรุณาตั้งค่า Supabase ตามคู่มือ SETUP.md',true);let key=$('syncKey').value.trim();if(!/^\d{6,}$/.test(key))return message('รหัสซิงก์ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',true);let button=$('connectSync');button.disabled=true;syncKey=key;try{await loadData();localStorage.setItem('attendance_sync_key',syncKey);showApp()}catch(error){syncKey='';message(syncErrorText(error),true)}finally{button.disabled=false}};
+$('clearSync').onclick=()=>{localStorage.removeItem('attendance_sync_key');syncKey='';subjects=[];$('syncKey').value='';showAuth();message('ลบรหัสซิงก์จากอุปกรณ์นี้แล้ว')};
+async function startApp(){try{await loadData();showApp()}catch(error){showAuth();throw error}}
+if(!ready){message('ก่อนใช้งานจริง กรุณาตั้งค่า Supabase ตามคู่มือ SETUP.md',true)}else if(syncKey){startApp().catch(error=>{if(error.code==='INVALID_SYNC_KEY'){syncKey='';localStorage.removeItem('attendance_sync_key')}message(syncErrorText(error),true)})}
+$('subjectForm').onsubmit=async e=>{e.preventDefault();try{let id=$('subjectId').value,payload={name:$('subjectName').value.trim(),code:$('subjectCode').value.trim(),days:[...document.querySelectorAll('#days input:checked')].map(x=>x.value),limit_count:3};
+ if(id)await syncApi('update_subject',{...payload,id});else await syncApi('create_subject',payload);resetForm();await loadData()}catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}};
+function resetForm(){$('subjectForm').reset();$('subjectId').value='';$('formTitle').textContent='เพิ่มรายวิชาใหม่';$('saveSubject').textContent='＋ เพิ่มรายวิชา';$('cancelEdit').classList.add('hidden')}
+window.editSubject=id=>{let s=subjects.find(x=>x.id===id);$('subjectId').value=id;$('subjectName').value=s.name;$('subjectCode').value=s.code||'';document.querySelectorAll('#days input').forEach(x=>x.checked=s.days.includes(x.value));$('formTitle').textContent='แก้ไขรายวิชา';$('saveSubject').textContent='บันทึกการแก้ไข';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+$('cancelEdit').onclick=resetForm;
+window.deleteSubject=async id=>{let s=subjects.find(x=>x.id===id);if(confirm(`ลบรายวิชา "${s.name}" และประวัติทั้งหมดหรือไม่?`)){try{await syncApi('delete_subject',{id});await loadData()}catch(e){alert(e.message)}}};
+window.openAbsence=id=>{let s=subjects.find(x=>x.id===id);if(!s||s.absences.length>=3){alert('วิชานี้บันทึกการขาดครบ 3 ครั้งแล้ว');return}activeSubject=id;$('absenceFor').textContent=s.name;$('absenceDate').value=new Date().toLocaleDateString('en-CA');$('absenceModal').style.display='flex'};
+function closeModal(){$('absenceModal').style.display='none';activeSubject=null}
+$('closeModal').onclick=closeModal;$('absenceModal').onclick=e=>{if(e.target===$('absenceModal'))closeModal()};
+ $('saveAbsence').onclick=async()=>{let date=$('absenceDate').value;if(!date||!activeSubject)return;let s=subjects.find(x=>x.id===activeSubject);if(!s||s.absences.length>=3){closeModal();alert('วิชานี้บันทึกการขาดครบ 3 ครั้งแล้ว');return}let button=$('saveAbsence');button.disabled=true;try{await syncApi('add_absence',{subject_id:activeSubject,absence_date:date});closeModal();await loadData()}catch(e){alert(e.code==='23505'?'วันที่นี้ถูกบันทึกไว้แล้ว':e.message.includes('ABSENCE_LIMIT_REACHED')?'บันทึกไม่ได้ เพราะวิชานี้ครบ 3 ครั้งแล้ว':e.message)}finally{button.disabled=false}};
+window.removeAbsence=async(id,date)=>{let s=subjects.find(x=>x.id===id);if(confirm('ลบวันที่ '+fmt(date)+' หรือไม่?')){try{await syncApi('remove_absence',{subject_id:id,absence_date:date});await loadData()}catch(e){alert(e.message)}}};
+$('exportBackup').onclick=()=>{let blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),subjects},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-attendance-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBackup').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.subjects))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');if(obj.subjects.some(s=>(s.absences||[]).length>3))throw Error('แต่ละวิชาต้องมีประวัติขาดเรียนไม่เกิน 3 ครั้ง');if(!confirm('นำเข้าข้อมูล '+obj.subjects.length+' วิชา? ระบบจะเพิ่มข้อมูลและไม่ลบข้อมูลเดิม'))return;for(let s of obj.subjects){let row=await syncApi('create_subject',{name:s.name,code:s.code||'',days:s.days||[],limit_count:3});for(let d of (s.absences||[]))await syncApi('add_absence',{subject_id:row.id,absence_date:d})}await loadData();alert('นำเข้าข้อมูลสำเร็จ')}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}finally{e.target.value=''}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
